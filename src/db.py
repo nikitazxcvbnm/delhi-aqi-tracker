@@ -25,12 +25,6 @@ def save_to_db(df, engine):
         conn.execute(sql, rows)
         return len(rows)
 
-def main():
-    data = fetch_air_quality(28.61, 77.21)
-    df = build_dataframe(data, "Delhi")
-    engine = get_engine()
-    saved_count = save_to_db(df, engine)
-    print(f"Saved {saved_count} rows")
 
 
 if __name__ == "__main__":
