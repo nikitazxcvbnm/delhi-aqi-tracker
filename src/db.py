@@ -2,7 +2,6 @@ import os
 from dotenv import load_dotenv
 from sqlalchemy import create_engine, text
 
-
 load_dotenv() 
 
 def get_engine():
@@ -24,8 +23,6 @@ def save_to_db(df, engine):
     with engine.begin() as conn:
         conn.execute(sql, rows)
         return len(rows)
-
-
 
 if __name__ == "__main__":
     engine = get_engine()

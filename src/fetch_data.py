@@ -27,26 +27,9 @@ def build_dataframe(data, city):
 def main():
     data = fetch_air_quality(28.61, 77.21)
     df = build_dataframe(data, "Delhi")
-    print(df.head())
-    print(df.shape)
-
     engine = get_engine()
     saved_count = save_to_db(df, engine)
     print(f"Saved {saved_count} rows")
 
-
 if __name__ == "__main__":
     main()
-
-    # print(response.url)
-
-    # print(data['hourly'])
-# print(len(data['hourly']['time']))
-# print(data.keys())
-
-
-# print(df)
-# print(df.head())
-# print(df.shape)
-# print(df.columns)
-# print(df.dtypes)
