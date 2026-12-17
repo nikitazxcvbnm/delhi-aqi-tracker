@@ -18,7 +18,8 @@ def save_to_db(df, engine):
     ozone = EXCLUDED.ozone,
     us_aqi = EXCLUDED.us_aqi,
     fetched_at = EXCLUDED.fetched_at""")
-    
+
+    df = df.astype(object).where(df.notna(), None)
     rows = df.to_dict("records")
     with engine.begin() as conn:
         conn.execute(sql, rows)
@@ -29,5 +30,7 @@ if __name__ == "__main__":
     with engine.connect() as conn:
         result = conn.execute(text("SELECT COUNT(*) FROM air_quality"))
         print("Rows in air_quality:", result.scalar())
+
+
 
     

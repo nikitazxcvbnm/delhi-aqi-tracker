@@ -6,8 +6,7 @@ if __name__ == "__main__":
     scheduler.add_job(main, "interval", hours=1)
     print("Scheduler started...")
     try:
+        main()
         scheduler.start()
     except KeyboardInterrupt:
         print("Scheduler stopped.")
-
-
